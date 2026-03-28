@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Contacts{% endblock %}
+
+{% block content %}
+<h1>Contacts</h1>
+
+{% if contacts %}
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contact in contacts %}
+            <tr>
+                <td><a href="{% url 'contact_detail' contact.pk %}">{{ contact.name }}</a></td>
+                <td>{{ contact.email }}</td>
+                <td>{{ contact.phone|default:"—" }}</td>
+                <td class="actions">
+                    <a href="{% url 'contact_edit' contact.pk %}" class="btn btn-sm">Edit</a>
+                    <form method="post" action="{% url 'contact_delete' contact.pk %}" class="inline-form" onsubmit="return confirm('Delete {{ contact.name }}?')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="empty">No contacts yet. <a href="{% url 'contact_create' %}">Add one</a>.</p>
+{% endif %}
+{% endblock %}

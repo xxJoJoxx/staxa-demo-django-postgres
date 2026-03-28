@@ -1,0 +1,13 @@
+.git
+__pycache__
+*.pyc
+.env
+tmp
+log
+node_modules
+target
+bin/
+obj/
+.venv
+*.egg-info
+staticfiles/
